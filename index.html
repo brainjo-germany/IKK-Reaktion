@@ -23,7 +23,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hi
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 input{font:inherit}
-#app{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{position:fixed;inset:0;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;padding:22px 34px 24px;overflow:hidden}
 .screen.active{display:flex;animation:fadeIn .28s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -292,16 +292,124 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
 .entry .del{width:40px;height:40px;border-radius:12px;background:#FDEDEE;color:var(--bad);font-weight:900}
 .stat{font-size:15px;color:var(--muted);font-weight:700}
 
+/* ===== Responsive: Tablet hochkant und kleine Laptops ===== */
 @media (max-width:900px){
   .screen{padding:16px 18px}
   .attract-main,.intro,.result{grid-template-columns:1fr}
-  .board-mini{display:none}
-  .modes{grid-template-columns:1fr;overflow:auto}
   .intro-art{display:none}
   .admin-grid{grid-template-columns:1fr}
+  .modes{grid-template-columns:1fr;align-items:stretch;align-content:start;overflow:auto}
   .hud-title{min-width:0}.hud-title small{display:none}
 }
-@media (max-height:700px){ .critters{display:none} .hero .lead{margin:10px 0 18px} }
+/* ===== Responsive: Smartphone ===== */
+@media (max-width:700px){
+  .screen:not(#s-game){overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .screen{padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+  .logo{height:36px}.top{min-height:44px}.event{font-size:13px}
+  .btn{min-height:54px;font-size:19px;padding:0 22px}
+  .btn.big{min-height:68px;font-size:24px;padding:0 34px}
+  .btn.small{min-height:44px;font-size:15px;padding:0 16px}
+  .page-title{font-size:28px;margin:6px 0 4px}.page-sub{font-size:15px;margin-bottom:10px}
+  /* Start */
+  #s-attract .ring{width:120vw;height:120vw;right:-50vw;top:-30vw}
+  .attract-main{display:flex;flex-direction:column;gap:16px;align-items:stretch;flex:none;margin-top:10px}
+  .hero{text-align:left}.hero h1{font-size:48px}.hero .lead{font-size:17px;margin:12px 0 18px}
+  .critters{font-size:38px;gap:8px}
+  #btnStart{width:100%}
+  .board-mini{display:block;padding:14px 16px}.board-mini-head span{font-size:18px}
+  .lb li{font-size:16px;padding:8px 4px}.lb .av{font-size:22px}.lb .pl{width:26px}
+  .attract-foot{flex-direction:column;align-items:stretch;gap:10px;margin-top:14px}
+  .claim{white-space:normal;text-align:center}
+  .info{padding:12px 14px;min-height:0;gap:12px}.info .ii{font-size:28px}.info b{font-size:16px}.info p{font-size:14px}
+  /* Datenschutz */
+  .privacy{padding:22px 18px;margin:12px 0}.privacy h2{font-size:26px}.privacy p{font-size:17px}.privacy li{font-size:16px}
+  .privacy .row{flex-direction:column-reverse;align-items:stretch}
+  /* Profil */
+  #s-profile .center{justify-content:flex-start;padding-top:8px}
+  .avatars{gap:8px;flex-wrap:nowrap;margin:6px 0 18px}
+  .avatar{width:18vw;max-width:76px;border-radius:18px;border-width:3px}.avatar span{font-size:36px}.avatar small{font-size:11px}
+  .avatar.sel{transform:translateY(-3px)}
+  .namebox{gap:10px;width:100%}.name-pill{min-width:0;flex:1;font-size:22px;padding:12px 14px}
+  .dice{width:56px;height:56px;font-size:28px;border-radius:18px;flex:none}
+  .foot-actions{margin-top:12px;flex-wrap:wrap}
+  /* Modi */
+  .modes{display:flex;flex-direction:column;gap:12px;flex:none;overflow:visible}
+  .mode{display:grid;grid-template-columns:62px 1fr;column-gap:14px;padding:16px;align-items:start}
+  .mode .me{font-size:50px;grid-row:1/5;margin:0}
+  .mode h3{font-size:22px}.mode .skill{font-size:14px;margin:2px 0 6px}.mode p{font-size:15px;min-height:0;margin:0 0 8px}
+  .mode .meta{grid-column:2;font-size:13px;padding-top:8px;gap:8px}
+  .mode .basis{grid-column:2;font-size:11px}
+  .mode::after{width:110px;height:110px;right:-40px;top:-40px;border-width:14px}
+  .mode .done{top:10px;right:10px;font-size:12px;padding:4px 9px}
+  #s-modes .foot-actions{flex-direction:column;align-items:stretch;gap:12px}
+  #s-modes .foot-actions .row{justify-content:space-between}
+  .allround{font-size:15px;justify-content:center}
+  /* Anleitung */
+  .intro h2{font-size:32px}.intro .basis{font-size:13px;margin-bottom:12px}
+  .steps li{font-size:17px;gap:12px}.steps li::before{flex-basis:32px;height:32px}
+  .levels{flex-direction:column}.lvl b{font-size:17px}
+  .intro .row{flex-direction:column-reverse;align-items:stretch}
+  /* Spiel */
+  #s-game{padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+  .hud{gap:8px;min-height:48px;flex-wrap:wrap}
+  .hud-x{width:42px;height:42px;font-size:18px}
+  .hud-title .he{font-size:28px}.hud-title b{display:none}
+  .hud-prog{order:5;flex:1 0 100%;height:8px}
+  .streak{font-size:16px;min-width:0;padding:6px 10px;margin-left:auto}.streak .mx{font-size:12px}
+  .points{min-width:64px}.points b{font-size:24px}.points small{font-size:11px}
+  .banner{font-size:20px;padding:14px 20px;max-width:92%}
+  .rti{padding:8px 0 0;justify-content:space-evenly}
+  .meadow{padding:14px 6px 18px;border-radius:20px}
+  .holes{gap:2px}
+  .hole{width:18vw;height:24vw;max-height:110px}
+  .critter{font-size:12vw}
+  .hole .key{display:none}
+  .rti-msg{font-size:18px;min-height:52px;margin:10px 4px;padding:0 6px}
+  .paw{width:44vw;height:44vw;max-width:200px;max-height:200px;border-width:5px}.paw .pi{font-size:15vw}.paw .pt2{font-size:13px}
+  .targets{font-size:16px;gap:8px}.seq{font-size:20px;padding:6px 12px}
+  .owl{font-size:56px;margin-bottom:-12px}
+  .digit{width:52vw;height:52vw;max-width:240px;max-height:240px;font-size:36vw;border-radius:30px}
+  .hitbtn{min-height:84px;min-width:0;width:100%;font-size:32px}
+  .hint{font-size:14px;text-align:center}
+  .water{min-height:180px;max-height:300px;border-radius:20px}
+  .school{gap:1vw}.fish{width:16.5vw}
+  .fix{font-size:40px}
+  .flk-msg{font-size:20px;min-height:32px}
+  .flk-btns{gap:12px}.dirbtn{min-height:96px;font-size:44px;border-radius:24px;gap:8px}.dirbtn small{font-size:16px}
+  /* Ergebnis */
+  .result{display:flex;flex-direction:column;gap:12px;flex:none}
+  .res-main{padding:20px 16px}.medal{font-size:76px}.res-rank{font-size:14px}.res-head{font-size:24px}
+  .res-points{font-size:56px}.res-points small{font-size:18px}.res-place{font-size:18px}
+  .chip{font-size:13px;padding:6px 10px}
+  .metrics{flex:none;overflow:visible;padding:16px}.mt{font-size:14px}
+  .res-actions{gap:10px}
+  /* Bestenliste */
+  #s-board>.row{flex-direction:column;align-items:stretch!important;gap:8px}
+  #scopeSeg{width:100%!important}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;gap:8px}.tab{font-size:15px;padding:10px 14px;white-space:nowrap}
+  .board{flex:none;padding:6px 12px;overflow:visible}.board .lb li{font-size:17px;padding:10px 4px}.board .lb .av{font-size:26px}
+  /* Betreuer */
+  .adm{padding:16px}.seg{flex-wrap:wrap;border-radius:18px}.seg button{font-size:14px;padding:9px 8px}
+  .entry{flex-wrap:wrap;font-size:14px}
+  .pad{grid-template-columns:repeat(3,72px)}.pad button{height:62px}
+  .ov-card{padding:22px 18px}
+  #s-admin .top{flex-wrap:nowrap}#s-admin .top .logo{height:28px}#s-admin .top b{font-size:17px!important}
+}
+/* ===== Responsive: Smartphone quer und niedrige Fenster ===== */
+@media (max-height:520px){
+  .screen:not(#s-game){overflow-y:auto}
+  .attract-main{flex:none}.critters{display:none}.hero h1{font-size:40px}.hero .lead{margin:8px 0 12px}
+  .hud{min-height:40px}.hud-prog{order:0;flex:1;height:8px}
+  .rti{flex-direction:row;align-items:center;gap:12px}
+  .meadow{flex:1;padding:10px 6px 14px}.hole{height:20vh}
+  .rti-msg{position:absolute;top:0;left:0;right:0;font-size:16px;min-height:0;margin:0}
+  .paw{width:34vh;height:34vh;flex:none}.paw .pi{font-size:12vh}
+  .rvp{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 24px}
+  .targets{flex:1 0 100%}.owl{display:none}.digit{width:44vh;height:44vh;font-size:30vh}
+  .rvp .center{flex:1;max-width:360px}.hitbtn{min-height:76px;width:100%}
+  .water{min-height:0;max-height:none}.flk-msg{min-height:0;margin:4px 0;font-size:16px}.dirbtn{min-height:70px}
+}
+@media (max-height:700px) and (min-width:701px){ .critters{display:none} .hero .lead{margin:10px 0 18px} }
 </style>
 </head>
 <body>
@@ -337,7 +445,7 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
       <p id="privacyText"></p>
       <ul>
         <li>🙈 <span>Kein Name, keine E-Mail, kein Foto</span></li>
-        <li>📲 <span>Alles bleibt auf diesem iPad, nichts geht ins Internet</span></li>
+        <li>📲 <span>Alles bleibt auf diesem Gerät, nichts geht ins Internet</span></li>
         <li>🧽 <span>Die Bestenliste wird nach dem Tag gelöscht</span></li>
       </ul>
       <div class="row" style="justify-content:space-between">
